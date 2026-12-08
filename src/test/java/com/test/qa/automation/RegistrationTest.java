@@ -13,21 +13,16 @@ import java.util.List;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
-
 class RegistrationTest {
 
     private static final String REGISTRATION_URL = "https://www.qapractice.com/register";
-
     private static Playwright playwright;
     private static Browser browser;
 
     @BeforeAll
     static void launchBrowser() {
         playwright = Playwright.create();
-        browser = playwright.chromium().launch(
-                new BrowserType.LaunchOptions()
-                        .setHeadless(false)
-                        .setSlowMo(1500));
+        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false).setSlowMo(1500));
     }
 
     @AfterAll
@@ -39,7 +34,6 @@ class RegistrationTest {
             playwright.close();
         }
     }
-
 
     @Test
     void userCanRegisterWithValidDetails() {
@@ -61,13 +55,12 @@ class RegistrationTest {
                     .hasText("Registration Successful");
             assertThat(page.getByText("Your account has been created successfully."))
                     .isVisible();
-
             page.waitForTimeout(3000);
         }
     }
 
     @Test
-    void userCanRegisterWithValidPasswordAndConfirmation() {
+    void userCanRegisterWithValidPassword() {
         String uniqueEmail = "playwright" + System.currentTimeMillis() + "@example.com";
         String validPassword = "Playwright1!";
 
@@ -76,9 +69,9 @@ class RegistrationTest {
             page.navigate(REGISTRATION_URL);
 
             page.getByLabel("Email Address").fill(uniqueEmail);
-
             page.getByLabel("Password", new Page.GetByLabelOptions().setExact(true))
                     .fill(validPassword);
+
             assertThat(page.getByText("At least 8 characters"))
                     .isVisible();
             assertThat(page.getByText("At least 8 characters"))
@@ -111,7 +104,6 @@ class RegistrationTest {
                     .hasText("Registration Successful");
             assertThat(page.getByText("Your account has been created successfully."))
                     .isVisible();
-
             page.waitForTimeout(3000);
         }
     }
@@ -128,7 +120,6 @@ class RegistrationTest {
             page.navigate(REGISTRATION_URL);
 
             page.getByLabel("Email Address").fill(invalidEmail);
-
             page.getByRole(AriaRole.BUTTON,
                     new Page.GetByRoleOptions().setName("Register").setExact(true)).click();
             assertThat(page.getByText("Your account has been created successfully."))
@@ -138,10 +129,9 @@ class RegistrationTest {
         }
     }
 
-
     @ParameterizedTest
     @MethodSource("passwordRequirements")
-    void passwordRequirementsAreValidated2(List<String> params) {
+    void passwordRequirementsAreValidated(List<String> params) {
 
         try (BrowserContext context = browser.newContext()) {
             Page page = context.newPage();
@@ -164,7 +154,6 @@ class RegistrationTest {
                     .isVisible();
             assertThat(page.getByText(label))
                     .containsClass("text-success list-group-item");
-
         }
     }
 
@@ -179,12 +168,14 @@ class RegistrationTest {
     }
 
     @Test
-    void passwordRequirementsAreValidatedWithLoop() {
+    void passwordRequirementsAreValidatedWithForEach() {
 
         try (BrowserContext context = browser.newContext()) {
             Page page = context.newPage();
             page.navigate(REGISTRATION_URL);
+
             List<List<String>> passwordRequirements = passwordRequirements();
+
             for (List<String> params : passwordRequirements) {
                 String passwordToTest = params.getFirst();
                 String validMeaning = params.get(1);
@@ -209,9 +200,3 @@ class RegistrationTest {
     }
 
 }
-
-
-
-
-
-
