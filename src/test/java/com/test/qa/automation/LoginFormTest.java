@@ -15,7 +15,6 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 
 public class LoginFormTest {
     private static final String LOGINFORM_URL = "https://www.qapractice.com/practice-login-form";
-
     private static Playwright playwright;
     private static Browser browser;
 
@@ -51,9 +50,9 @@ public class LoginFormTest {
                     .fill(uniqueEmail);
             page.getByTestId("login-password")
                     .fill(validPassword);
-
             page.getByRole(AriaRole.BUTTON,
                     new Page.GetByRoleOptions().setName("Sign in").setExact(true)).click();
+
             assertThat(page.getByTestId("login-success"))
                     .hasText("Login Successful! Welcome to Premium Banking.");
             assertThat(page.getByTestId("login-success"))
@@ -63,7 +62,6 @@ public class LoginFormTest {
 
     @Test
     void UserCanNotLogInWithInvalidCredentialsTest() {
-
         try (BrowserContext context = browser.newContext()) {
             Page page = context.newPage();
             page.navigate(LOGINFORM_URL);
@@ -77,9 +75,9 @@ public class LoginFormTest {
                         .fill(emailToTest);
                 page.getByTestId("login-password")
                         .fill(passwordToTest);
-
                 page.getByRole(AriaRole.BUTTON,
                         new Page.GetByRoleOptions().setName("Sign in").setExact(true)).click();
+
                 assertThat(page.getByTestId("login-error"))
                         .hasText("Invalid email id and password");
                 assertThat(page.getByTestId("login-error"))
@@ -97,10 +95,9 @@ public class LoginFormTest {
         );
     }
 
-
     @ParameterizedTest
     @MethodSource("incorrectCredentials")
-    void UserCanNotLogInWithInvalidCredentialsTest2(List<String> params) {
+    void UserCanNotLogInWithInvalidCredentialsTest(List<String> params) {
         try (BrowserContext context = browser.newContext()) {
             Page page = context.newPage();
             page.navigate(LOGINFORM_URL);
@@ -112,9 +109,9 @@ public class LoginFormTest {
                     .fill(emailToTest);
             page.getByTestId("login-password")
                     .fill(passwordToTest);
-
             page.getByRole(AriaRole.BUTTON,
                     new Page.GetByRoleOptions().setName("Sign in").setExact(true)).click();
+
             assertThat(page.getByTestId("login-error"))
                     .hasText("Invalid email id and password");
             assertThat(page.getByTestId("login-error"))
