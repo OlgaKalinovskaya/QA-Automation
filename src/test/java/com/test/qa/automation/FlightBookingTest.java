@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class FlightBookingTest {
-    private static final String BOOKINGFORM_URL = "https://www.qapractice.com/flight-booking-scenarios";
+    private static final String BOOKING_FORM_URL = "https://www.qapractice.com/flight-booking-scenarios";
     private static Playwright playwright;
     private static Browser browser;
 
@@ -47,7 +47,7 @@ public class FlightBookingTest {
 
         try (BrowserContext context = browser.newContext()) {
             Page page = context.newPage();
-            page.navigate(BOOKINGFORM_URL);
+            page.navigate(BOOKING_FORM_URL);
             page.getByTestId("flight-from").selectOption("New York");
             page.getByTestId("flight-to").selectOption("Paris");
             page.getByTestId("flight-departure-date").fill(departureDate);
