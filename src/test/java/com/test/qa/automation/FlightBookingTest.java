@@ -1,19 +1,12 @@
 package com.test.qa.automation;
 
 import com.microsoft.playwright.*;
-import com.microsoft.playwright.assertions.LocatorAssertions;
-import com.microsoft.playwright.options.AriaRole;
-import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.regex.Pattern;
-
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
-import static org.mockito.internal.util.StringUtil.join;
 
 public class FlightBookingTest {
     private static final String BOOKINGFORM_URL = "https://www.qapractice.com/flight-booking-scenarios";
